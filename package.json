@@ -1,0 +1,15 @@
+{
+  "name": "orangehrm-cypress-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cypress E2E tests for OrangeHRM (waterfall, sprint and integration examples)",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^13.17.0",
+    "cypress-mochawesome-reporter": "^5.0.0"
+  }
+}
