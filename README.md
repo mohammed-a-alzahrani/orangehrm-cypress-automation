@@ -17,7 +17,7 @@ Automated end-to-end tests for the OrangeHRM demo app (https://opensource-demo.o
 ```bash
 npm install
 npm run cy:open     # interactive runner
-npm run cy:run      # headless run (about 90 seconds), generates Mochawesome HTML report
+npm run cy:run      # headless run, generates Mochawesome HTML report
 ```
 
 ## Notes
