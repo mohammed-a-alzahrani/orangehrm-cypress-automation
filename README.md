@@ -1,6 +1,6 @@
 # OrangeHRM – Cypress E2E Tests
 
-[![Cypress Tests](https://github.com/mohammed-soft/orangehrm-cypress-automation/actions/workflows/cypress.yml/badge.svg)](https://github.com/mohammed-soft/orangehrm-cypress-automation/actions/workflows/cypress.yml)
+[![Cypress Tests](https://github.com/mohammed-a-alzahrani/orangehrm-cypress-automation/actions/workflows/cypress.yml/badge.svg)](https://github.com/mohammed-a-alzahrani/orangehrm-cypress-automation/actions/workflows/cypress.yml)
 
 Automated end-to-end tests for the OrangeHRM demo app (https://opensource-demo.orangehrmlive.com), written with Cypress (JavaScript).
 
