@@ -1,45 +1,28 @@
+// Clear a field found by its label, then type the new value
+const fillField = (label, value) => {
+  cy.contains('.oxd-input-group', label).find('input').clear().type(value);
+};
 
-before((''),() => {
-    
-cy.clearCookies();
-cy.clearLocalStorage();
-})
+it('Sprint 4: My Info', () => {
+  cy.openMenu('My Info');
 
-it.only('Sprint 4: My Info',  ()=>{
+  // Wait until the page has loaded the saved data
+  cy.get('[name="firstName"]').should('not.have.value', '');
+  cy.get('.oxd-form-loader').should('not.exist');
 
-    cy.get(':nth-child(6) > .oxd-main-menu-item').click() // click on My Info
-    // empty page
-    cy.get('.oxd-input') // get all input fields
-        .filter(':enabled')
-        .each(($input) => {
-            cy.wrap($input)
-                .scrollIntoView()
-                .clear({ force: true })
-                .type('Test',{delay: 200});
-        });
-    cy.get('[name="firstName"]').clear() // clear first name field
-    cy.get('[name="middleName"]').clear() // clear middle name field
-    cy.get('[name="lastName"]').clear() // clear last name field
-    cy.get('[name="firstName"]').type('Mohammed',{delay: 200}) // type first name
-    cy.get('[name="middleName"]').type('Ahmed',{delay: 200}) // type middle name
-    cy.get('[name="lastName"]').type('Alzahrani',{delay: 200}) // type last name
-    cy.get(':nth-child(1) > :nth-child(1) > .oxd-input-group > :nth-child(2) > .oxd-input').type('0415',{delay: 200}) // type employee ID
-    cy.get(':nth-child(3) > :nth-child(1) > :nth-child(2) > .oxd-input-group > :nth-child(2) > .oxd-input').type('0416',{delay: 200}) // type other ID
-    cy.get(':nth-child(2) > :nth-child(1) > .oxd-input-group > :nth-child(2) > .oxd-input').type('04178888',{delay: 200}) // type driver license number
-    cy.get(':nth-child(2) > .oxd-input-group > :nth-child(2) > .oxd-date-wrapper > .oxd-date-input > .oxd-input').type('2026-09-12',{delay: 200}) // type license expiry date
-    cy.get(':nth-child(9) > .oxd-calendar-date').click() // click on license expiry date
-    cy.get(':nth-child(1) > .oxd-form > .oxd-form-actions > .oxd-button').click() // click on save button
-    cy.get('.orangehrm-card-container > .oxd-form > .oxd-form-row > .oxd-grid-3 > :nth-child(1) > .oxd-input-group > :nth-child(2) > .oxd-select-wrapper > .oxd-select-text > .oxd-select-text-input').click() // blod type
-    cy.get('.oxd-select-dropdown > :nth-child(2)').click() // click on blod type
-    cy.get('.orangehrm-card-container > .oxd-form > .oxd-form-row > .oxd-grid-3 > :nth-child(2) > .oxd-input-group > :nth-child(2) > .oxd-input').type('2525',{delay: 200}) //test field
-    cy.get('.orangehrm-card-container > .oxd-form > .oxd-form-actions > .oxd-button').click() // click on save button
-    cy.wait(2000)
-    cy.get('.orangehrm-action-header > .oxd-button').click() // click on edit button
-    cy.get('input[type="file"]').selectFile('cypress/fixtures/Katalon.png', { force: true }) // select file to upload
-    cy.get('.employee-image').click() // click on employee image
-    cy.get('.oxd-file-div > .oxd-icon-button') // click on employee image
-    cy.get('input[type="file"]').selectFile('cypress/fixtures/Katalon.png', { force: true }) // select file to upload
-    cy.wait(2000) // wait for 2 seconds to load the file dialog
+  cy.get('[name="firstName"]').clear().type('Mohammed');
+  cy.get('[name="middleName"]').clear().type('Ahmed');
+  cy.get('[name="lastName"]').clear().type('Alzahrani');
+  fillField('Other Id', '0416');
+  fillField('License Number', '04178888');
 
+  // Save the personal details form (the first form in the page)
+  cy.get('.orangehrm-edit-employee-content button[type="submit"]').first().click();
+  cy.get('.oxd-toast').should('contain', 'Successfully Updated');
 
-})
+  // Reload and check that the new values were really saved
+  cy.reload();
+  cy.get('[name="firstName"]').should('have.value', 'Mohammed');
+  cy.get('[name="lastName"]').should('have.value', 'Alzahrani');
+  cy.contains('.oxd-input-group', 'Other Id').find('input').should('have.value', '0416');
+});
